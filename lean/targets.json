@@ -24,6 +24,30 @@
           "value": "本题询问定理 5.6 给出的图对是否穷尽了达到笛卡尔积图零迫数猜想下界的所有图对。"
         }
       },
+      "review": {
+        "boundary_cases": "Each factor has an edge. A star-clique path can have one piece and every vertex has a neighbor within its piece. K₂ ⊔ K₁ is allowed by the domain and has an isolated vertex.",
+        "correspondence": {
+          "conclusion": "One factor is complete of order at least two and the other is a star-clique path, in either order.",
+          "correspondence": "The formal target is the classification implication. The manuscript and Lean specify the same factor domain, equality and symmetric conclusion.",
+          "definitions": "Use ordinary zero forcing from §1, Cartesian adjacency and the fort equivalence on p. 2, and star-clique paths from Definition 5.2 on p. 19.",
+          "hypotheses": "Both finite simple factors contain an edge and meet the displayed equality from Question 5.7. Section 6.3 identifies the lower bound as Conjecture 1.2.",
+          "reviewer": "site-review-0bkZldcIRmAJPQy1rvZmudCw12syCRViIq3wQMxDnV8",
+          "scope": "The printed graph domain allows isolates and disconnected factors. The computation after the question uses a connected-graph filter according to the cited notebook at commit dc80556bbd7ab51d076c0462f6cd09060d1733c7. The claim about general pairs is assessed on the printed domain.",
+          "source_statement": "arXiv:2310.17904v3 §5 Question 5.7 p. 21 asks whether equality in Conjecture 1.2 implies the classification of Theorem 5.6 in either order. The journal version repeats it on p. 242. The fixed HTML anchor is https://arxiv.org/html/2310.17904v3#S5.Thmtheorem7 ."
+        },
+        "dependencies": "Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 from the frozen environment.",
+        "domains": "Two finite vertex carriers, two symmetric irreflexive adjacency relations, vertex finsets and natural-number cardinalities.",
+        "evidence": {
+          "audit_sha256": "01a97a4b4327fc632b761058f677eff9127dc914b351de9336bf82c1cb19133f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6120e935773666aa442d7d32ba0e0bdce3929691deaddea599dee35824e4b441"
+        },
+        "nonvacuity": "The whole vertex set meets every fort. Theorem 5.6 and the pair K₂ with itself give equality on admissible factors.",
+        "preparer": "site-publication-6b1920e0e61bfa6d5dbb82f40f69bc2c616c9ee2",
+        "reviewer": "site-review-0bkZldcIRmAJPQy1rvZmudCw12syCRViIq3wQMxDnV8",
+        "source_sha256": "bf4312fac45b88d25ffa9b426a907801def301ce6433e61a8b274912182e039b",
+        "target_digest": "e38292d170c7315aec354891a54656b50cced2090565d7d40b06bf45adeeb604"
+      },
       "source": {
         "authors": [
           "Thomas R. Cameron",
@@ -38,7 +62,7 @@
         "revision": "6b1920e0e61bfa6d5dbb82f40f69bc2c616c9ee2",
         "sha256": "bf4312fac45b88d25ffa9b426a907801def301ce6433e61a8b274912182e039b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e38292d170c7315aec354891a54656b50cced2090565d7d40b06bf45adeeb604"
     }
   }
