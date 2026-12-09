@@ -9,5 +9,37 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-001414-795A-cameron-et-al-cartesian-zero-forcing-equality-classification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ and $H$ be finite simple undirected graphs, each containing an edge. Suppose\n$$\nZ(G\\mathbin{\\square}H)=Z(G)Z(H)+1.\n$$\nMust one factor be a complete graph of order at least two and the other a star-clique path?",
+          "title": "Cameron et al.’s Question 5.7 on equality in the Cartesian-product zero forcing bound",
+          "value": "The question asks whether the family in Theorem 5.6 exhausts the pairs attaining the conjectured Cartesian-product lower bound."
+        },
+        "zh": {
+          "statement": "设 $G$ 和 $H$ 是各至少含一条边的有限无向简单图。若\n$$\nZ(G\\mathbin{\\square}H)=Z(G)Z(H)+1.\n$$\n是否必有一个因子是阶至少为二的完全图，另一个因子是星团路径（star-clique path）？",
+          "title": "Cameron 等人的问题 5.7：笛卡尔积图零迫数下界的取等分类",
+          "value": "本题询问定理 5.6 给出的图对是否穷尽了达到笛卡尔积图零迫数猜想下界的所有图对。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas R. Cameron",
+          "Leslie Hogben",
+          "Franklin H. J. Kenter",
+          "Seyed Ahmad Mojallal",
+          "Houston Schuerger"
+        ],
+        "locator": "arXiv:2310.17904v3, §5, Question 5.7, printed and PDF p. 21, after Theorem 5.6. Definition 5.2 is on p. 19, and §6.3 ties the question to Conjecture 1.2.",
+        "path": "README.md",
+        "prior_credit": "Cameron et al.’s Theorem 5.6 establishes equality for every complete factor of order at least two paired with a star-clique path. The authors report Sage calculations for one factor K₂ and the other of order at most nine. Mojallal’s Lemma 2.2 records additivity of zero forcing under disjoint union.",
+        "revision": "6b1920e0e61bfa6d5dbb82f40f69bc2c616c9ee2",
+        "sha256": "bf4312fac45b88d25ffa9b426a907801def301ce6433e61a8b274912182e039b"
+      },
+      "state": "preparing",
+      "target_digest": "e38292d170c7315aec354891a54656b50cced2090565d7d40b06bf45adeeb604"
+    }
+  }
 }
