@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ and $H$ be finite simple undirected graphs, each containing an edge.",
+      "id": "edge-domain",
+      "lean_fragment": "∀ (V W : Type) [Fintype V] [Fintype W]\n    (G : SimpleGraph V) (H : SimpleGraph W),\n    (∃ x y, G.Adj x y) → (∃ x y, H.Adj x y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex set of $G\\mathbin{\\square}H$ is $V(G)\\times V(H)$. Two product vertices are adjacent if they agree in one coordinate and the other coordinates are adjacent in their factor.",
+      "id": "cartesian-product",
+      "lean_fragment": "G.boxProd H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The zero forcing number $Z(G)$ is the minimum size of a set of initially filled vertices that can fill the whole graph by repeatedly letting a filled vertex fill its unique unfilled neighbor.",
+      "id": "zero-forcing",
+      "lean_fragment": "sInf {n : ℕ | ∃ S : Finset V, CartesianZeroForcing.IsZeroForcingSet G S ∧ S.card = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A star-clique path is the union of a nonempty sequence of graphs, each a star or a clique with at least two vertices. Consecutive pieces meet in exactly one vertex, the joining vertices are distinct, and nonconsecutive pieces are vertex-disjoint. In each star piece, every joining vertex is a leaf of that piece.",
+      "id": "star-clique-path",
+      "lean_fragment": "(∀ x, ∃ i, x ∈ vertices i) ∧\n    (∀ x y, G.Adj x y ↔ ∃ i, (pieces i).Adj x y) ∧\n    (∀ i, 2 ≤ (vertices i).card) ∧\n    (∀ i : Fin k, ∀ x, x ∈ vertices i.castSucc ∧ x ∈ vertices i.succ ↔ x = join i) ∧\n    (∀ i j : Fin (k + 1), i.val + 1 < j.val → Disjoint (vertices i) (vertices j)) ∧\n    Function.Injective join ∧\n    ∀ i, CartesianZeroForcing.IsCliqueOn (pieces i) (vertices i) ∨\n      ((∃ c, CartesianZeroForcing.IsStarOn (pieces i) (vertices i) c) ∧\n        ∀ j : Fin k, (i = j.castSucc ∨ i = j.succ) → ∃! y, (pieces i).Adj (join j) y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose\n$$\nZ(G\\mathbin{\\square}H)=Z(G)Z(H)+1.\n$$",
+      "id": "equality-hypothesis",
+      "lean_fragment": "CartesianZeroForcing.number (G.boxProd H) =\n      CartesianZeroForcing.number G * CartesianZeroForcing.number H + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must one factor be a complete graph of order at least two and the other a star-clique path?",
+      "id": "factor-classification",
+      "lean_fragment": "(CartesianZeroForcing.IsNontrivialComplete G ∧ CartesianZeroForcing.IsStarCliquePath H) ∨\n      (CartesianZeroForcing.IsNontrivialComplete H ∧ CartesianZeroForcing.IsStarCliquePath G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6b1920e0e61bfa6d5dbb82f40f69bc2c616c9ee2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition formalizes the classification implication for two finite edge-containing factors. It uses Mathlib Cartesian adjacency, the fort characterization of zero forcing, and the indexed pieces of Definition 5.2.",
+      "credit": "Thomas R. Cameron, Leslie Hogben, Franklin H. J. Kenter, Seyed Ahmad Mojallal and Houston Schuerger ask Question 5.7 in arXiv:2310.17904v1 (2023) and retain it in v3 (2026) and Australas. J. Combin. 95(2), p. 242. Their Theorem 5.6 gives sufficiency. The Sage notebook cited as [19] filters for connected graphs in its enumeration.",
+      "motivation": "Theorem 5.6 gives graph pairs attaining the conjectured Cartesian-product lower bound for ordinary zero forcing. Question 5.7 asks whether those pairs exhaust equality.",
+      "statement": "Let $G$ and $H$ be finite simple undirected graphs, each containing an edge. Suppose\n$$\nZ(G\\mathbin{\\square}H)=Z(G)Z(H)+1.\n$$\nMust one factor be a complete graph of order at least two and the other a star-clique path?",
+      "title": "Cameron et al.’s Question 5.7 on equality in the Cartesian-product zero forcing bound"
+    },
+    "zh": {
+      "contribution": "Lean 命题对两个各含边的有限因子图形式化该分类蕴含，采用 Mathlib 的笛卡尔积邻接、零迫集的堡垒刻画，以及定义 5.2 的有序拼接块。",
+      "credit": "Thomas R. Cameron、Leslie Hogben、Franklin H. J. Kenter、Seyed Ahmad Mojallal 和 Houston Schuerger 在 2023 年的 arXiv:2310.17904v1 提出问题 5.7。2026 年的 v3 与《Australasian Journal of Combinatorics》95(2) 第 242 页均保留该题。作者在定理 5.6 证明充分性。参考文献 [19] 的 Sage notebook 在枚举中筛选连通图。",
+      "motivation": "定理 5.6 给出了达到笛卡尔积图普通零迫数猜想下界的图对。问题 5.7 询问这些图对是否穷尽取等情形。",
+      "statement": "设 $G$ 和 $H$ 是各至少含一条边的有限无向简单图。若\n$$\nZ(G\\mathbin{\\square}H)=Z(G)Z(H)+1.\n$$\n是否必有一个因子是阶至少为二的完全图，另一个因子是星团路径（star-clique path）？",
+      "title": "Cameron 等人的问题 5.7：笛卡尔积图零迫数下界的取等分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-001414-795A-cameron-et-al-cartesian-zero-forcing-equality-classification",
+  "review_scope": {
+    "boundary_cases": "Each factor has an edge. A star-clique path can have one piece and every vertex has a neighbor within its piece. K₂ ⊔ K₁ is allowed by the domain and has an isolated vertex.",
+    "correspondence": {
+      "conclusion": "One factor is complete of order at least two and the other is a star-clique path, in either order.",
+      "correspondence": "The formal target is the classification implication. The manuscript and Lean specify the same factor domain, equality and symmetric conclusion.",
+      "definitions": "Use ordinary zero forcing from §1, Cartesian adjacency and the fort equivalence on p. 2, and star-clique paths from Definition 5.2 on p. 19.",
+      "hypotheses": "Both finite simple factors contain an edge and meet the displayed equality from Question 5.7. Section 6.3 identifies the lower bound as Conjecture 1.2.",
+      "reviewer": "site-review-0bkZldcIRmAJPQy1rvZmudCw12syCRViIq3wQMxDnV8",
+      "scope": "The printed graph domain allows isolates and disconnected factors. The computation after the question uses a connected-graph filter according to the cited notebook at commit dc80556bbd7ab51d076c0462f6cd09060d1733c7. The claim about general pairs is assessed on the printed domain.",
+      "source_statement": "arXiv:2310.17904v3 §5 Question 5.7 p. 21 asks whether equality in Conjecture 1.2 implies the classification of Theorem 5.6 in either order. The journal version repeats it on p. 242. The fixed HTML anchor is https://arxiv.org/html/2310.17904v3#S5.Thmtheorem7 ."
+    },
+    "dependencies": "Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 from the frozen environment.",
+    "domains": "Two finite vertex carriers, two symmetric irreflexive adjacency relations, vertex finsets and natural-number cardinalities.",
+    "nonvacuity": "The whole vertex set meets every fort. Theorem 5.6 and the pair K₂ with itself give equality on admissible factors.",
+    "preparer": "site-publication-6b1920e0e61bfa6d5dbb82f40f69bc2c616c9ee2",
+    "reviewer": "site-review-0bkZldcIRmAJPQy1rvZmudCw12syCRViIq3wQMxDnV8",
+    "source_sha256": "bf4312fac45b88d25ffa9b426a907801def301ce6433e61a8b274912182e039b",
+    "target_digest": "e38292d170c7315aec354891a54656b50cced2090565d7d40b06bf45adeeb604"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas R. Cameron",
+      "Leslie Hogben",
+      "Franklin H. J. Kenter",
+      "Seyed Ahmad Mojallal",
+      "Houston Schuerger"
+    ],
+    "locator": "arXiv:2310.17904v3, §5, Question 5.7, printed and PDF p. 21, after Theorem 5.6. Definition 5.2 is on p. 19, and §6.3 ties the question to Conjecture 1.2.",
+    "path": "README.md",
+    "prior_credit": "Cameron et al.’s Theorem 5.6 establishes equality for every complete factor of order at least two paired with a star-clique path. The authors report Sage calculations for one factor K₂ and the other of order at most nine. Mojallal’s Lemma 2.2 records additivity of zero forcing under disjoint union.",
+    "revision": "6b1920e0e61bfa6d5dbb82f40f69bc2c616c9ee2",
+    "sha256": "bf4312fac45b88d25ffa9b426a907801def301ce6433e61a8b274912182e039b"
+  },
+  "source_digest": "bf4312fac45b88d25ffa9b426a907801def301ce6433e61a8b274912182e039b",
+  "sources": {
+    "README.md": {
+      "sha256": "bf4312fac45b88d25ffa9b426a907801def301ce6433e61a8b274912182e039b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Prod\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Order.Lattice.Nat\n\nuniverse u\n\n/-- A nonempty vertex set that no outside vertex can enter by a first force. -/\ndef CartesianZeroForcing.IsFort {V : Type u} (G : SimpleGraph V) (F : Finset V) : Prop :=\n  F.Nonempty ∧ ∀ x ∉ F, ¬ ∃! y, y ∈ F ∧ G.Adj x y\n\n/-- By Theorem 1.3, a zero forcing set is a set meeting every fort. -/\ndef CartesianZeroForcing.IsZeroForcingSet {V : Type u}\n    (G : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ F, CartesianZeroForcing.IsFort G F → ∃ x ∈ F, x ∈ S\n\n/-- The least size of a zero forcing set. The full vertex set is feasible. -/\nnoncomputable def CartesianZeroForcing.number {V : Type u} [Fintype V]\n    (G : SimpleGraph V) : ℕ :=\n  sInf {n : ℕ | ∃ S : Finset V, CartesianZeroForcing.IsZeroForcingSet G S ∧ S.card = n}\n\n/-- The edges of a clique with vertex set `S`. -/\ndef CartesianZeroForcing.IsCliqueOn {V : Type u} (P : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ x y, P.Adj x y ↔ x ∈ S ∧ y ∈ S ∧ x ≠ y\n\n/-- The edges of a star with vertex set `S` and center `c`. -/\ndef CartesianZeroForcing.IsStarOn {V : Type u}\n    (P : SimpleGraph V) (S : Finset V) (c : V) : Prop :=\n  c ∈ S ∧ ∀ x y, P.Adj x y ↔ (x = c ∧ y ∈ S ∧ y ≠ c) ∨ (y = c ∧ x ∈ S ∧ x ≠ c)\n\n/-- Definition 5.2. The indexed pieces cover the graph, and each gluing\nvertex incident to a star piece is a leaf of that piece. -/\ndef CartesianZeroForcing.IsStarCliquePath {V : Type u} (G : SimpleGraph V) : Prop :=\n  ∃ (k : ℕ) (vertices : Fin (k + 1) → Finset V)\n    (pieces : Fin (k + 1) → SimpleGraph V) (join : Fin k → V),\n    (∀ x, ∃ i, x ∈ vertices i) ∧\n    (∀ x y, G.Adj x y ↔ ∃ i, (pieces i).Adj x y) ∧\n    (∀ i, 2 ≤ (vertices i).card) ∧\n    (∀ i : Fin k, ∀ x, x ∈ vertices i.castSucc ∧ x ∈ vertices i.succ ↔ x = join i) ∧\n    (∀ i j : Fin (k + 1), i.val + 1 < j.val → Disjoint (vertices i) (vertices j)) ∧\n    Function.Injective join ∧\n    ∀ i, CartesianZeroForcing.IsCliqueOn (pieces i) (vertices i) ∨\n      ((∃ c, CartesianZeroForcing.IsStarOn (pieces i) (vertices i) c) ∧\n        ∀ j : Fin k, (i = j.castSucc ∨ i = j.succ) → ∃! y, (pieces i).Adj (join j) y)\n\n/-- A complete graph of order at least two. -/\ndef CartesianZeroForcing.IsNontrivialComplete {V : Type u} [Fintype V]\n    (G : SimpleGraph V) : Prop :=\n  2 ≤ Fintype.card V ∧ G = ⊤\n\n/-- Cameron, Hogben, Kenter, Mojallal and Schuerger, Question 5.7 in arXiv:2310.17904v3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V W : Type) [Fintype V] [Fintype W]\n    (G : SimpleGraph V) (H : SimpleGraph W),\n    (∃ x y, G.Adj x y) → (∃ x y, H.Adj x y) →\n    CartesianZeroForcing.number (G.boxProd H) =\n      CartesianZeroForcing.number G * CartesianZeroForcing.number H + 1 →\n    (CartesianZeroForcing.IsNontrivialComplete G ∧ CartesianZeroForcing.IsStarCliquePath H) ∨\n      (CartesianZeroForcing.IsNontrivialComplete H ∧ CartesianZeroForcing.IsStarCliquePath G)\n",
+    "state": "preparing",
+    "target_digest": "e38292d170c7315aec354891a54656b50cced2090565d7d40b06bf45adeeb604"
+  },
+  "target_id": "proposition"
+}

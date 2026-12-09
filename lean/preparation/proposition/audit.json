@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The edge hypotheses exclude edgeless factors. A factor can have an edge and an isolated vertex.",
+      "clause": "edge-domain",
+      "conclusion": "The implication ranges over the two factor graphs as stated.",
+      "definitions": "A finite graph on any carrier can be relabeled on a finite type in Type. SimpleGraph gives symmetric, irreflexive adjacency.",
+      "dependencies": "Mathlib SimpleGraph and Fintype.",
+      "hypotheses": "Each factor has at least one edge.",
+      "nonvacuity": "K₂ and K₂ ⊔ K₁ both satisfy the edge hypotheses.",
+      "quantifiers": "Both factors vary independently over finite carriers and simple graphs.",
+      "scope_and_credit": "Conjecture 1.2 on v3 p. 2 specifies the domain, and §6.3 on p. 23 places Question 5.7 in that domain. The pinned Sage notebook filters for connected graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For K₂ and K₂ ⊔ K₁ the resulting two components are C₄ and K₂.",
+      "clause": "cartesian-product",
+      "conclusion": "The number under the equality is evaluated on exactly the graph Cartesian product.",
+      "definitions": "Mathlib boxProd_adj gives the disjunction of the two coordinate adjacency conditions.",
+      "dependencies": "Mathlib SimpleGraph.boxProd, SimpleGraph.boxProd_adj, and Fintype for products.",
+      "hypotheses": "The factors are finite simple undirected graphs.",
+      "nonvacuity": "The product is defined for every pair of factor graphs.",
+      "quantifiers": "Each vertex of the product is a pair and adjacency quantifies over pairs of vertices.",
+      "scope_and_credit": "arXiv v3 §1 p. 2 explicitly gives the Cartesian adjacency formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton isolated vertex is a fort. Every zero forcing set includes that vertex.",
+      "clause": "zero-forcing",
+      "conclusion": "The natural infimum gives the least feasible cardinality for each of the three graph arguments.",
+      "definitions": "IsFort combines nonemptiness with the absence of an outside vertex with exactly one adjacent vertex in the fort. By Theorem 1.3, the fort transversals are exactly the zero forcing sets.",
+      "dependencies": "Mathlib Finset, Nat.sInf_mem, and Nat.sInf_le.",
+      "hypotheses": "The graph has a finite vertex type.",
+      "nonvacuity": "Finset.univ meets every nonempty fort, so the set of sizes is nonempty and the infimum is attained.",
+      "quantifiers": "All initially filled finsets are considered, and each tests intersection with every fort.",
+      "scope_and_credit": "v3 §1 pp. 1–2 gives the color-change rule, fort definition and transversal equivalence. The paper credits Brimkov, Fast and Hicks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One piece gives k=0 with vacuous joining conditions. Each vertex has a neighbor in its own piece, so a graph with an isolated vertex cannot have this shape.",
+      "clause": "star-clique-path",
+      "conclusion": "The vertex and edge unions, piece shapes, intersections, and star leaf constraints capture Definition 5.2.",
+      "definitions": "IsCliqueOn restricts adjacency to two distinct vertices of the piece. IsStarOn restricts it to center-to-leaf edges with a center in the piece. Degree one is expressed by unique adjacency in the star piece.",
+      "dependencies": "Mathlib Fin, Finset, Disjoint, injectivity, and SimpleGraph adjacency.",
+      "hypotheses": "Consecutive pieces intersect exactly at their specified join, nonconsecutive pieces are disjoint, and each piece has at least two vertices.",
+      "nonvacuity": "K₂ is a valid one-piece path.",
+      "quantifiers": "There exist k+1 pieces and k distinct adjacent-piece joins. The cover and edge equivalence quantify over all vertices and vertex pairs.",
+      "scope_and_credit": "v3 Definition 5.2 on p. 19 and journal Definition 5.2 on p. 240.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The values 1, 2, and 3 give equality for the pair K₂ and K₂ ⊔ K₁.",
+      "clause": "equality-hypothesis",
+      "conclusion": "The equality selects the pairs for which the classification is asserted.",
+      "definitions": "The same ordinary zero forcing number is used for both factors and their product.",
+      "dependencies": "Mathlib Cartesian product and arithmetic in ℕ.",
+      "hypotheses": "The value on the product is exactly one greater than the product of the values on the factors.",
+      "nonvacuity": "Theorem 5.6 supplies equality cases, including K₂ with K₂.",
+      "quantifiers": "For each admissible pair, the equality is the antecedent of an implication.",
+      "scope_and_credit": "v3 Question 5.7 p. 21 and journal Question 5.7 p. 242. Conjecture 1.2 is the separate general lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The isolated vertex of K₂ ⊔ K₁ rules out both completeness and the star-clique path property on that factor.",
+      "clause": "factor-classification",
+      "conclusion": "Either factor can be the complete graph, with the other satisfying Definition 5.2.",
+      "definitions": "IsNontrivialComplete is card at least two and adjacency graph equal to top.",
+      "dependencies": "SimpleGraph top, Fintype.card, and the encoded star-clique path predicate.",
+      "hypotheses": "The graph and equality hypotheses precede this conclusion.",
+      "nonvacuity": "The displayed disjunction holds for the admissible example K₂ with K₂.",
+      "quantifiers": "The same two factors are tested in both orders.",
+      "scope_and_credit": "Question 5.7 asks for necessity in either order. Cameron, Hogben, Kenter, Mojallal and Schuerger prove sufficiency in Theorem 5.6.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6120e935773666aa442d7d32ba0e0bdce3929691deaddea599dee35824e4b441",
+  "repository": "lean4human/L4H-20261209-001414-795A-cameron-et-al-cartesian-zero-forcing-equality-classification",
+  "reviewer_operation": "site-review-0bkZldcIRmAJPQy1rvZmudCw12syCRViIq3wQMxDnV8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked arXiv v1/v2 §5 p. 18, v3 §1 p. 2, §5 pp. 19–21 and §6.3 pp. 23–24, and the journal edition §§5–6 pp. 240–245. The first version establishes 2023 attribution to all five authors. The principal clauses are the edge-containing factor domain, Cartesian adjacency, zero forcing via the fort equivalence, Definition 5.2, the equality antecedent, and the two orders of the classification conclusion. The frozen manuscript and exact Lean bytes encode each clause. The journal and v3 word Question 5.7 without a connectedness hypothesis. The cited notebook only computes with connected factors of order at least two. That restriction explains the distinction between the experimental evidence and the printed question. Theorem 5.6 supplies sufficiency. Mojallal arXiv:2612.08785v1 Lemma 2.2 supplies additivity on disjoint unions. The independently compiled local counterexample answers the printed classification.",
+  "source_digest": "bf4312fac45b88d25ffa9b426a907801def301ce6433e61a8b274912182e039b",
+  "target_id": "proposition"
+}
